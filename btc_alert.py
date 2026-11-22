@@ -98,7 +98,10 @@ def fetch_cmc_fng(session):
             session,
             "https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest",
             headers={"Accept": "application/json"},
-            retries=1,
+            # 22/11/2026 : 2 passages d'affilee perdus sur un 429 ; un seul
+            # essai ne laissait aucune chance de passer le pic de trafic.
+            retries=3,
+            backoff=20,
         )
         score = int(r.json()["data"]["value"])
         return score, classify(score)
